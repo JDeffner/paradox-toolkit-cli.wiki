@@ -2,7 +2,7 @@
 
 Run `pxtk --help` for the installed command set. Add `--json` for the versioned result envelope. Commands below assume a configured saved mod unless they select a game directly.
 
-## Base v0.1.0 commands
+## Core commands
 
 | Command | Purpose and example |
 | --- | --- |
@@ -24,9 +24,9 @@ Run `pxtk --help` for the installed command set. Add `--json` for the versioned 
 
 `pxtk mcp` starts the stdio server. It is not a separate MCP tool. Preparation details are on [Editing and Localization](Editing-and-Localization); client setup is on [MCP and Agents](MCP-and-Agents).
 
-## Unreleased source workflows
+## Workflows added in 0.2.0
 
-These commands require a build of `feat/toolkit-workflows`. They are not part of the base v0.1.0 interface.
+These workflows are included in the 0.2.0 package.
 
 | Workflow | Example |
 | --- | --- |

@@ -25,9 +25,9 @@ Check actual tool discovery and call `pxtk_status`. Registration syntax does not
 
 ## Tool inventory
 
-The base v0.1.0 interface has 15 tools: `pxtk_status`, `pxtk_search`, `pxtk_inspect`, `pxtk_read`, `pxtk_impact`, `pxtk_validate`, `pxtk_new`, `pxtk_init`, `pxtk_create`, `pxtk_loc`, `pxtk_logs`, `pxtk_format`, `pxtk_image`, `pxtk_playsets` and `pxtk_launch`.
+Version 0.2.0 exposes 21 tools. The core tools are `pxtk_status`, `pxtk_search`, `pxtk_inspect`, `pxtk_read`, `pxtk_impact`, `pxtk_validate`, `pxtk_new`, `pxtk_init`, `pxtk_create`, `pxtk_loc`, `pxtk_logs`, `pxtk_format`, `pxtk_image`, `pxtk_playsets` and `pxtk_launch`.
 
-**Unreleased on `feat/toolkit-workflows`:** six additional tools bring the total to 21: `pxtk_conflicts`, `pxtk_rename`, `pxtk_edit`, `pxtk_import`, `pxtk_package` and `pxtk_migrate`. Translation synchronization is an additional action on `pxtk_loc`, not a separate tool.
+The six tools added in 0.2.0 are `pxtk_conflicts`, `pxtk_rename`, `pxtk_edit`, `pxtk_import`, `pxtk_package` and `pxtk_migrate`. Translation synchronization is an additional action on `pxtk_loc`, not a separate tool.
 
 Tool discovery supplies input descriptions and output schemas. Inputs reject unknown fields before execution. For example, the token field is `expect`, not `exepct`. Results include the envelope as JSON text and `structuredContent`. Execution errors and incomplete results set `isError`; new validation findings remain normal results for inspection. Invalid arguments can receive the SDK's standard tool-error response before an operation envelope exists.
 
@@ -51,7 +51,7 @@ Inspect `data.files`, then repeat the same request with the returned token:
 }
 ```
 
-Replace the placeholder with the actual token. A stale result requires a new preview and review. `new` requires the token to apply. Unreleased rename, edit, import, package and localization sync also require it. Launch uses `start: true` and `expect` instead of `write`.
+Replace the placeholder with the actual token. A stale result requires a new preview and review. `new` requires the token to apply. Rename, edit, import, package and localization sync also require it. Launch uses `start: true` and `expect` instead of `write`.
 
 For baselines, call `pxtk_validate` with `{"writeBaseline":".px-toolkit/before-change.json"}`, then after saved edits with `{"baseline":".px-toolkit/before-change.json"}`. Do not add `write`; validation does not accept it. `writeBaseline` authorizes exclusive creation directly.
 
@@ -59,7 +59,7 @@ For baselines, call `pxtk_validate` with `{"writeBaseline":".px-toolkit/before-c
 
 Write-capable tools retain write annotations during previews. Some noninteractive clients therefore need permission for the specific tool before a preview can run. A successful read call does not verify writer access. Use client controls without weakening the server annotations.
 
-Launch declares external access because it can start a game. **Unreleased migration review** also declares write and external-access capability because a trusted local recipe executes with host filesystem and network permissions. Its worker is not a sandbox. Trust only an artifact reviewed by the user, using its exact SHA-256. See [Migrations](Migrations).
+Launch declares external access because it can start a game. Migration review also declares write and external-access capability because a trusted local recipe executes with host filesystem and network permissions. Its worker is not a sandbox. Trust only an artifact reviewed by the user, using its exact SHA-256. See [Migrations](Migrations).
 
 ## Agent workflow
 

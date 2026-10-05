@@ -1,6 +1,6 @@
 # Conflicts, import and packaging
 
-All three workflows on this page are **unreleased source features on `feat/toolkit-workflows`**. Check the installed help before using them.
+All three workflows on this page are included in 0.2.0. Check the installed help before using them.
 
 ## Review an ordered mod set
 

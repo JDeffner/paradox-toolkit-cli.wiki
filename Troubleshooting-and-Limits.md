@@ -7,7 +7,7 @@ Read the JSON status, errors, warnings, coverage and truncation fields before in
 | Symptom | Action |
 | --- | --- |
 | `pxtk` is not on PATH | Check pnpm's global executable path or run `node <installed-package>/dist/pxtk.cjs`. |
-| A command in this wiki is unknown | Check `--help`. The seven marked workflows need `feat/toolkit-workflows`; package version alone is insufficient. |
+| A command in this wiki is unknown | Check `--version` and `--help`. The seven added workflows require 0.2.0 or newer. |
 | Game selection or paths are invalid | Check [Configuration](Configuration), override order and explicit null versus omitted discovery. |
 | `invalid_arguments` | Use installed help or MCP input discovery. Unknown fields reject the request. Create takes a positional kind, and read takes a positional file. |
 | `preview_required` | Preview first, review it, then repeat the same request with its token. Launch uses start; writers use write. |
@@ -41,11 +41,11 @@ Read and edit identities cover their stated saved inputs. Indexed mod/dependency
 | Source pages | Default 100 lines/16,000 characters; maximum 200/64,000 |
 | Supported source file | 16 MiB |
 | Inspect excerpt | 18 lines and 500 characters per line |
-| CLI JSON argument file, unreleased edits/answers | 4 MiB, UTF-8 |
+| CLI JSON argument file, edits/answers | 4 MiB, UTF-8 |
 | Image batch | 200 images, 16 megapixels per image, 64 MiB per file, 256 MiB compressed inputs |
 | Game-log read | 32 MiB |
-| Migration file content preview, unreleased | 16,000 characters per before/after value |
-| Migration worker diagnostics, unreleased | 8,000 characters combined stdout/stderr |
+| Migration file content preview | 16,000 characters per before/after value |
+| Migration worker diagnostics | 8,000 characters combined stdout/stderr |
 
 Inspect all returned truncation flags. A shortened preview does not authorize unseen changes or unknown code.
 

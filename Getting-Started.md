@@ -2,22 +2,53 @@
 
 Use Node **22.22.2 or newer** and pnpm. No Toolkit checkout or VS Code installation is needed to run an installed CLI package.
 
-## Install a published artifact
+## Install from npm
 
-Download [px-lsp-cli-0.1.0.tgz](https://github.com/JDeffner/paradox-toolkit-cli/releases/download/v0.1.0/px-lsp-cli-0.1.0.tgz) from the [v0.1.0 prerelease](https://github.com/JDeffner/paradox-toolkit-cli/releases/tag/v0.1.0), then install the local archive:
+Install the public npm package:
 
 ```sh
-pnpm add -g ./px-lsp-cli-0.1.0.tgz
+pnpm add -g @px-lsp/cli@0.2.0
 pxtk --version
 pxtk --help
 ```
 
-The initial distribution uses GitHub archives, not an npm registry release. The release includes [SHA256SUMS.txt](https://github.com/JDeffner/paradox-toolkit-cli/releases/download/v0.1.0/SHA256SUMS.txt) for artifact verification. If `pxtk` is absent from PATH, correct pnpm's global executable path or invoke `node <installed-package>/dist/pxtk.cjs` with the same arguments. Image preparation requires the package's optional native Sharp dependencies.
+If `pxtk` is absent from PATH, correct pnpm's global executable path or invoke `node <installed-package>/dist/pxtk.cjs` with the same arguments. Image preparation requires the package's optional native Sharp dependencies.
+
+## GitHub release archive
+
+Download [px-lsp-cli-0.2.0.tgz](https://github.com/JDeffner/paradox-toolkit-cli/releases/download/v0.2.0/px-lsp-cli-0.2.0.tgz) and [SHA256SUMS.txt](https://github.com/JDeffner/paradox-toolkit-cli/releases/download/v0.2.0/SHA256SUMS.txt) from [v0.2.0](https://github.com/JDeffner/paradox-toolkit-cli/releases/tag/v0.2.0). After checking the archive's SHA-256 against the checksum file, install it:
+
+```sh
+pnpm add -g ./px-lsp-cli-0.2.0.tgz
+```
+
+## GitHub Packages
+
+GitHub Packages distributes `@jdeffner/cli@0.2.0` with the same `pxtk` executable. GitHub [requires a personal access token (classic) even for public packages](https://docs.github.com/en/packages/working-with-a-github-packages-registry/working-with-the-npm-registry#authenticating-to-github-packages). Use a token with `read:packages`. The npm install above avoids this authentication step.
+
+With pnpm 11 or newer, try [scoped registry login](https://pnpm.io/cli/login):
+
+```sh
+pnpm login --scope=@jdeffner --registry=https://npm.pkg.github.com
+```
+
+Use your GitHub username and the classic token as the password if prompted. If this login flow is unavailable, add these entries to your user-level `~/.npmrc`, then supply `GITHUB_PACKAGES_TOKEN` through your session environment or secret manager. pnpm [supports environment references in user-level auth files](https://pnpm.io/npmrc#environment-variables-in-auth-settings):
+
+```ini
+@jdeffner:registry=https://npm.pkg.github.com
+//npm.pkg.github.com/:_authToken=${GITHUB_PACKAGES_TOKEN}
+```
+
+Keep credentials out of project files. With the `@jdeffner` scope mapped to GitHub Packages, keep npm as the default registry for other dependencies and install:
+
+```sh
+pnpm add -g @jdeffner/cli@0.2.0
+```
 
 ## Build from source
 
 ```sh
-git clone https://github.com/JDeffner/paradox-toolkit-cli.git
+git clone --branch v0.2.0 https://github.com/JDeffner/paradox-toolkit-cli.git
 cd paradox-toolkit-cli
 pnpm install --frozen-lockfile
 pnpm run compile
@@ -26,15 +57,6 @@ pnpm pack --pack-destination .local/artifacts
 ```
 
 Install the resulting tarball with `pnpm add -g <tarball>`, or continue using `pnpm pxtk` from the checkout. Builds use the pinned core archives in the repository and do not require a second source checkout.
-
-**Unreleased:** to build the seven additional workflows, check out `feat/toolkit-workflows` before installation and compilation:
-
-```sh
-git switch feat/toolkit-workflows
-pnpm install --frozen-lockfile
-pnpm run compile
-pnpm pxtk --help
-```
 
 ## Configure an existing mod
 

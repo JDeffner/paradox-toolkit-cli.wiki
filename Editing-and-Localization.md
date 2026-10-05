@@ -38,9 +38,7 @@ pxtk loc check --language german --json
 
 `loc set` preserves comments, entry versions, sibling entries and line endings. Existing mod entries keep their owned location. New vanilla overrides go in a `replace` layout; new keys follow configured destinations and meaningful siblings. Use `--file <mod-relative-file>` to resolve ambiguous placement. Generated localization requires its source workflow. Language coverage is based on indexed references, so dynamic keys can remain unknown.
 
-## Translation synchronization, unreleased
-
-Requires `feat/toolkit-workflows`:
+## Translation synchronization
 
 ```sh
 pxtk loc sync --source-language english --language german --json
@@ -51,7 +49,7 @@ Sync adds missing target keys as blank entries with source-language comments. It
 
 MCP uses `pxtk_loc` with `{"action":"sync","sourceLanguage":"english","language":"german"}`, then the same fields plus `write` and `expect`.
 
-## Symbol rename, unreleased
+## Symbol rename
 
 Rename uses the shared LSP's prepare and rename policy and can start from a supported declaration or indexed reference, including a localization key declaration:
 
@@ -66,7 +64,7 @@ The provider refuses ambiguous symbol types, same-kind name collisions, foreign 
 
 Apply the same request with `--write --expect <previewToken>`. MCP `pxtk_rename` accepts `{file,line,column,to}` and optional `write`/`expect`. Indexed mod/dependency content and configuration bind the token. Vanilla uses installation path and detected version; concurrent manual vanilla changes require a fresh preview. Script and localization outputs normalize to UTF-8 with BOM and preserve unrelated text and line endings.
 
-## Precise definition editing, unreleased
+## Precise definition editing
 
 Create `edits.json` as a UTF-8 JSON array of upstream definition operations:
 

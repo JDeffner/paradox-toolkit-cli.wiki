@@ -13,7 +13,7 @@ pnpm run typecheck
 pnpm run lint
 pnpm test
 pnpm pack --pack-destination .local/artifacts
-pnpm test:package .local/artifacts/px-lsp-cli-0.1.0.tgz
+pnpm test:package .local/artifacts/px-lsp-cli-0.2.0.tgz
 ```
 
 Compilation produces the CLI, its stdio LSP and required bundled data. The package test installs the archive into an isolated directory and exercises the installed command without a Toolkit checkout. It includes research, writers, image inspection and failure behavior. Optional native image dependencies must resolve for the consumer platform. A source test pass alone does not prove a packaged install works.
@@ -57,4 +57,4 @@ Writers preview by default, require explicit authorization, refuse stale inputs 
 
 ## Publishing
 
-Packing builds a local archive and does not publish it. Commits, pushes, remote creation, release publication and wiki publication are separate explicit actions. The [README](https://github.com/JDeffner/paradox-toolkit-cli/blob/main/README.md), [protocol](https://github.com/JDeffner/paradox-toolkit-cli/blob/main/docs/PROTOCOL.md) and [changelog](https://github.com/JDeffner/paradox-toolkit-cli/blob/main/CHANGELOG.md) provide the repository record. Keep source-only workflows marked unreleased until the matching release ships.
+Packing builds a local archive and does not publish it. Commits, pushes, remote creation, registry publication, release publication and wiki publication are separate explicit actions. Version 0.2.0 is distributed as `@px-lsp/cli` on npm, `@jdeffner/cli` on GitHub Packages and a GitHub release archive. Both registry packages provide `pxtk`. The release [README](https://github.com/JDeffner/paradox-toolkit-cli/blob/v0.2.0/README.md), [protocol](https://github.com/JDeffner/paradox-toolkit-cli/blob/v0.2.0/docs/PROTOCOL.md) and [changelog](https://github.com/JDeffner/paradox-toolkit-cli/blob/v0.2.0/CHANGELOG.md) provide the versioned repository record.

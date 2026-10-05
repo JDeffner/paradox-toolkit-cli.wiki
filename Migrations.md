@@ -1,6 +1,6 @@
 # Migrations
 
-Migration discovery and review are **unreleased source features on `feat/toolkit-workflows`**. The CLI prepares plans; it has no migration apply or restore command.
+Migration catalogs, exact-build routes and recipe previews are included in 0.2.0. The CLI prepares plans; it has no migration apply or restore command.
 
 ## Discover entries and exact routes
 

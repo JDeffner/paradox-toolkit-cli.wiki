@@ -6,9 +6,9 @@ Welcome to the paradox-toolkit-cli wiki!
 
 ## Versions covered here
 
-This wiki distinguishes the [v0.1.0 prerelease](https://github.com/JDeffner/paradox-toolkit-cli/releases/tag/v0.1.0) base interface from **unreleased source workflows on `feat/toolkit-workflows`**. The base interface exposes 15 MCP tools. The source branch exposes 21. The new workflows are translation synchronization, symbol rename, precise definition editing, conflict reports, vanilla import, local release staging and migration review. They are marked unreleased on their pages. A source build can still report package version `0.1.0`; that number alone does not identify its command set.
+This wiki covers [v0.2.0](https://github.com/JDeffner/paradox-toolkit-cli/releases/tag/v0.2.0), with 21 MCP tools. It includes translation synchronization, symbol rename, precise definition editing, conflict reports, vanilla import, local release staging and migration catalog, routes and recipe previews.
 
-The prerelease provides a [CLI tarball](https://github.com/JDeffner/paradox-toolkit-cli/releases/download/v0.1.0/px-lsp-cli-0.1.0.tgz), [SHA-256 checksums](https://github.com/JDeffner/paradox-toolkit-cli/releases/download/v0.1.0/SHA256SUMS.txt) and [release audit](https://github.com/JDeffner/paradox-toolkit-cli/releases/download/v0.1.0/AUDIT-2026-10-05.html). Do not assume a source-only command exists in that tarball. Check `pxtk --help` or MCP tool discovery.
+Install `@px-lsp/cli@0.2.0` from npm, or use the authenticated GitHub Packages mirror `@jdeffner/cli@0.2.0`. Both provide `pxtk`. The release also provides a [CLI tarball](https://github.com/JDeffner/paradox-toolkit-cli/releases/download/v0.2.0/px-lsp-cli-0.2.0.tgz) and [SHA-256 checksums](https://github.com/JDeffner/paradox-toolkit-cli/releases/download/v0.2.0/SHA256SUMS.txt). The [0.1.0 release audit](https://github.com/JDeffner/paradox-toolkit-cli/releases/download/v0.1.0/AUDIT-2026-10-05.html) remains historical evidence for that version.
 
 ## Start with a saved mod
 
@@ -40,4 +40,4 @@ Commands read saved files and cannot see unsaved editor buffers. Vanilla and dep
 
 The package contains its compiled LSP, game data and licenses. It does not install a game or Tiger, and it makes no model API calls. MCP runs locally over stdio.
 
-The repository [README](https://github.com/JDeffner/paradox-toolkit-cli/blob/main/README.md) and [JSON/MCP protocol](https://github.com/JDeffner/paradox-toolkit-cli/blob/main/docs/PROTOCOL.md) are the canonical project references. For unreleased fields, use the [workflow branch protocol](https://github.com/JDeffner/paradox-toolkit-cli/blob/feat/toolkit-workflows/docs/PROTOCOL.md).
+The release [README](https://github.com/JDeffner/paradox-toolkit-cli/blob/v0.2.0/README.md) and [JSON/MCP protocol](https://github.com/JDeffner/paradox-toolkit-cli/blob/v0.2.0/docs/PROTOCOL.md) are the canonical references for 0.2.0.
