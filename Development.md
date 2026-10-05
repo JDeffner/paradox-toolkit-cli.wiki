@@ -26,7 +26,15 @@ Copy `dev-paths.example.json` to ignored `dev-paths.json` and configure actual C
 pnpm test:real
 ```
 
-Generated mods and reports stay under `.local/`; game files remain read-only. Report missing corpus settings and actual game/validator versions. Version mismatch and incomplete validation remain failures or explicit limitations, not a gameplay certificate. Tests for the unreleased workflows are still part of ongoing source work; this wiki does not claim a final test count.
+Generated mods and reports stay under `.local/`; game files remain read-only. Report missing corpus settings and actual game/validator versions. Version mismatch and incomplete validation remain failures or explicit limitations, not a gameplay certificate.
+
+## Verification on 5 October 2026
+
+Workflow commit `63f0365` passes [all four CI jobs](https://github.com/JDeffner/paradox-toolkit-cli/actions/runs/37358046470): Windows and Ubuntu with Node 22.22.2 and 24. Each job runs frozen installation, compilation, typecheck, lint, all 194 tests, packaging and an installed-tarball exercise. The tests cover actual CLI commands, a real MCP client, all seven added workflows, stale previews, read-only boundaries, interrupted writes and worker termination. The standalone package includes all 21 tools and its migration worker. The two shared-core fixes also pass 126 focused upstream tests.
+
+The local CK3 exercise verifies rename, precise edits, translation sync, ordered conflicts and release staging on scratch mods, plus byte-identical import of an installed vanilla resource. It checks source preservation, existing-destination refusals, migration catalog and exact-build routes. CK3 1.20.0.3 is newer than installed Tiger 1.19.0 supports, so deep validation correctly remains incomplete and baseline creation is refused. No exact old-build game corpus was supplied; complete preparation of a compatible built-in CK3 migration remains unverified. Migration preparation is covered by synthetic recipe fixtures. No migration was applied and gameplay was not tested.
+
+A loaded local Windows run hit timing limits in existing launcher fixtures. All 13 launcher tests passed when run alone, with their assertions and production observation window unchanged; the full suite passed on every clean CI runner.
 
 ## Shared core snapshots
 
