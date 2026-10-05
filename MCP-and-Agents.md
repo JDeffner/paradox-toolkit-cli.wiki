@@ -25,7 +25,7 @@ Check actual tool discovery and call `pxtk_status`. Registration syntax does not
 
 ## Tool inventory
 
-Version 0.2.0 exposes 21 tools. The core tools are `pxtk_status`, `pxtk_search`, `pxtk_inspect`, `pxtk_read`, `pxtk_impact`, `pxtk_validate`, `pxtk_new`, `pxtk_init`, `pxtk_create`, `pxtk_loc`, `pxtk_logs`, `pxtk_format`, `pxtk_image`, `pxtk_playsets` and `pxtk_launch`.
+Version 0.2.1 exposes 21 tools. The core tools are `pxtk_status`, `pxtk_search`, `pxtk_inspect`, `pxtk_read`, `pxtk_impact`, `pxtk_validate`, `pxtk_new`, `pxtk_init`, `pxtk_create`, `pxtk_loc`, `pxtk_logs`, `pxtk_format`, `pxtk_image`, `pxtk_playsets` and `pxtk_launch`.
 
 The six tools added in 0.2.0 are `pxtk_conflicts`, `pxtk_rename`, `pxtk_edit`, `pxtk_import`, `pxtk_package` and `pxtk_migrate`. Translation synchronization is an additional action on `pxtk_loc`, not a separate tool.
 

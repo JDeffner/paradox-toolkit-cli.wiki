@@ -13,7 +13,7 @@ pnpm run typecheck
 pnpm run lint
 pnpm test
 pnpm pack --pack-destination .local/artifacts
-pnpm test:package .local/artifacts/px-lsp-cli-0.2.0.tgz
+pnpm test:package .local/artifacts/pxtk-cli-0.2.1.tgz
 ```
 
 Compilation produces the CLI, its stdio LSP and required bundled data. The package test installs the archive into an isolated directory and exercises the installed command without a Toolkit checkout. It includes research, writers, image inspection and failure behavior. Optional native image dependencies must resolve for the consumer platform. A source test pass alone does not prove a packaged install works.
@@ -57,4 +57,13 @@ Writers preview by default, require explicit authorization, refuse stale inputs 
 
 ## Publishing
 
-Packing builds a local archive and does not publish it. Commits, pushes, remote creation, registry publication, release publication and wiki publication are separate explicit actions. Version 0.2.0 is distributed as `@px-lsp/cli` on npm, `@jdeffner/cli` on GitHub Packages and a GitHub release archive. Both registry packages provide `pxtk`. The release [README](https://github.com/JDeffner/paradox-toolkit-cli/blob/v0.2.0/README.md), [protocol](https://github.com/JDeffner/paradox-toolkit-cli/blob/v0.2.0/docs/PROTOCOL.md) and [changelog](https://github.com/JDeffner/paradox-toolkit-cli/blob/v0.2.0/CHANGELOG.md) provide the versioned repository record.
+Packing builds a local archive and does not publish it. Commits, pushes, remote creation, registry publication, release publication and wiki publication are separate explicit actions. Version 0.2.1 is distributed as `pxtk-cli` on npm, `@jdeffner/pxtk-cli` on GitHub Packages and a GitHub release archive. Both registry packages provide `pxtk`. The release [README](https://github.com/JDeffner/paradox-toolkit-cli/blob/v0.2.1/README.md), [protocol](https://github.com/JDeffner/paradox-toolkit-cli/blob/v0.2.1/docs/PROTOCOL.md) and [changelog](https://github.com/JDeffner/paradox-toolkit-cli/blob/v0.2.1/CHANGELOG.md) provide the versioned repository record.
+
+For a release:
+
+1. Set the same version in `package.json` and both plugin manifests, and update the changelog and current installation examples.
+2. Run all [build and package checks](#build-and-check). Writer or validation changes also require the real validation exercise and a report of any missing corpus or version mismatch.
+3. After checks pass, commit the release changes and push a matching `v<version>` tag. `publish-npm.yml` publishes `pxtk-cli`; `publish-github.yml` publishes `@jdeffner/pxtk-cli` and verifies its installed command.
+4. Create the GitHub release with the tested `pxtk-cli-<version>.tgz` archive and `SHA256SUMS.txt`.
+
+npm Actions publication uses [trusted publishing with OIDC](https://docs.npmjs.com/trusted-publishers/) and needs no stored npm token. Configure the package's trusted publisher once with owner `JDeffner`, repository `paradox-toolkit-cli` and workflow filename `publish-npm.yml`. Enable direct publication with `pnpm dlx npm@11.21.0 trust github pxtk-cli --file publish-npm.yml --repo JDeffner/paradox-toolkit-cli --allow-publish --yes`; a new trust permits staging only by default. Builds and checks use pnpm; npm publication uses the npm CLI. A manual run of `publish-npm.yml` verifies OIDC only. A manual run of `publish-github.yml` verifies registry installation only. Neither manual run publishes a version.

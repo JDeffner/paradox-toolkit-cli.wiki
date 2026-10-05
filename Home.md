@@ -6,9 +6,9 @@ Welcome to the paradox-toolkit-cli wiki!
 
 ## Versions covered here
 
-This wiki covers [v0.2.0](https://github.com/JDeffner/paradox-toolkit-cli/releases/tag/v0.2.0), with 21 MCP tools. It includes translation synchronization, symbol rename, precise definition editing, conflict reports, vanilla import, local release staging and migration catalog, routes and recipe previews.
+This wiki covers [v0.2.1](https://github.com/JDeffner/paradox-toolkit-cli/releases/tag/v0.2.1), with 21 MCP tools. It includes translation synchronization, symbol rename, precise definition editing, conflict reports, vanilla import, local release staging and migration catalog, routes and recipe previews.
 
-Install `@px-lsp/cli@0.2.0` from npm, or use the authenticated GitHub Packages mirror `@jdeffner/cli@0.2.0`. Both provide `pxtk`. The release also provides a [CLI tarball](https://github.com/JDeffner/paradox-toolkit-cli/releases/download/v0.2.0/px-lsp-cli-0.2.0.tgz) and [SHA-256 checksums](https://github.com/JDeffner/paradox-toolkit-cli/releases/download/v0.2.0/SHA256SUMS.txt). The [0.1.0 release audit](https://github.com/JDeffner/paradox-toolkit-cli/releases/download/v0.1.0/AUDIT-2026-10-05.html) remains historical evidence for that version.
+Install `pxtk-cli@0.2.1` from npm, or use the authenticated GitHub Packages mirror `@jdeffner/pxtk-cli@0.2.1`. Both provide `pxtk`. The release also provides a [CLI tarball](https://github.com/JDeffner/paradox-toolkit-cli/releases/download/v0.2.1/pxtk-cli-0.2.1.tgz) and [SHA-256 checksums](https://github.com/JDeffner/paradox-toolkit-cli/releases/download/v0.2.1/SHA256SUMS.txt). The [0.1.0 release audit](https://github.com/JDeffner/paradox-toolkit-cli/releases/download/v0.1.0/AUDIT-2026-10-05.html) remains historical evidence for that version.
 
 ## Start with a saved mod
 
@@ -40,4 +40,4 @@ Commands read saved files and cannot see unsaved editor buffers. Vanilla and dep
 
 The package contains its compiled LSP, game data and licenses. It does not install a game or Tiger, and it makes no model API calls. MCP runs locally over stdio.
 
-The release [README](https://github.com/JDeffner/paradox-toolkit-cli/blob/v0.2.0/README.md) and [JSON/MCP protocol](https://github.com/JDeffner/paradox-toolkit-cli/blob/v0.2.0/docs/PROTOCOL.md) are the canonical references for 0.2.0.
+The release [README](https://github.com/JDeffner/paradox-toolkit-cli/blob/v0.2.1/README.md) and [JSON/MCP protocol](https://github.com/JDeffner/paradox-toolkit-cli/blob/v0.2.1/docs/PROTOCOL.md) are the canonical references for 0.2.1.
